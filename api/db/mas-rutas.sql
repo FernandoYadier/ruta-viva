@@ -1,6 +1,3 @@
--- 35 RUTAS DE PRUEBA (R11 a R45), cada una con 7 paradas: la primera es una parada que ya existe (Plaza de Armas,
--- Central de Autobuses, etc.) para probar paradas compartidas, y 6 paradas nuevas. Coordenadas inventadas.
--- Se puede ejecutar varias veces sin duplicar.
 INSERT INTO rutas (clave, nombre, descripcion, color) VALUES
   ('R11', 'Centro – Gaviotas Norte', 'Ruta de prueba hacia Gaviotas Norte', '#862121'),
   ('R12', 'Parque Juárez – Indeco', 'Ruta de prueba hacia Indeco', '#213F86'),

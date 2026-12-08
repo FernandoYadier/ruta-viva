@@ -1,5 +1,3 @@
--- DATOS DE PRUEBA ADICIONALES (coordenadas APROXIMADAS, solo para probar la app).
--- Se puede ejecutar varias veces: no duplica nada. No borra datos existentes.
 INSERT INTO rutas (clave, nombre, descripcion, color) VALUES
   ('R6',  'Centro – Aeropuerto',       'Mercado, central de autobuses y aeropuerto', '#0E7C86'),
   ('R7',  'Centro – Universidad',      'Hospital, Parque La Venta y zona universitaria', '#8A4B2A'),

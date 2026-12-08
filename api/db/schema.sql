@@ -1,5 +1,3 @@
--- RutaViva · esquema relacional en 3FN (PostgreSQL).
--- OJO: este script BORRA y recrea las tablas (se usa con `npm run db:init`).
 DROP TABLE IF EXISTS reportes, itinerarios, ruta_parada, paradas, rutas, usuarios CASCADE;
 
 CREATE TABLE usuarios (

@@ -1,12 +1,11 @@
-const db = require('../db');
+const db = require("../db");
 
 const RADIO_TIERRA_M = 6371000;
 
-// Paradas dentro de un radio (m). El rectángulo previo aprovecha el índice (latitud, longitud);
-// después se calcula la distancia exacta con la fórmula de Haversine.
 exports.cercanas = async ({ lat, lng, radio, limite }) => {
   const dLat = radio / 111320;
-  const dLng = radio / (111320 * Math.max(Math.cos((lat * Math.PI) / 180), 0.01));
+  const dLng =
+    radio / (111320 * Math.max(Math.cos((lat * Math.PI) / 180), 0.01));
   const { rows } = await db.query(
     `SELECT t.id_parada, t.nombre, t.referencia, t.latitud, t.longitud,
             ROUND(t.distancia_m)::int AS distancia_m,
@@ -30,7 +29,7 @@ exports.cercanas = async ({ lat, lng, radio, limite }) => {
       WHERE t.distancia_m <= $5::float8
       ORDER BY t.distancia_m
       LIMIT $7`,
-    [lat, lng, dLat, dLng, radio, RADIO_TIERRA_M, limite]
+    [lat, lng, dLat, dLng, radio, RADIO_TIERRA_M, limite],
   );
   return rows;
 };

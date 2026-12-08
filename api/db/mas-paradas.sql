@@ -1,5 +1,3 @@
--- 40 PARADAS DE PRUEBA (coordenadas inventadas, solo para probar). Se pueden cargar varias veces sin duplicar.
--- Cada grupo de 4 se agrega al final de una ruta existente (R1 a R10).
 INSERT INTO paradas (nombre, referencia, latitud, longitud)
 SELECT v.nombre, v.referencia, v.latitud, v.longitud FROM (VALUES
   ('Parada de Prueba 01', 'Extensión de R1, tramo 1', 18.00322, -92.94654),

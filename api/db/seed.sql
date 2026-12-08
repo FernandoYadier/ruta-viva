@@ -1,6 +1,3 @@
--- DATOS DE EJEMPLO: lugares reales de Villahermosa con coordenadas APROXIMADAS.
--- Sirven para ver la app funcionando; reemplázalos con el levantamiento en campo
--- (mínimo 5 rutas de la zona piloto, como indica el alcance del proyecto).
 INSERT INTO rutas (clave, nombre, descripcion, color) VALUES
   ('R1', 'Centro – Tabasco 2000',  'Plaza de Armas, malecón y Paseo Tabasco',        '#B8341E'),
   ('R2', 'Centro – Parque Tabasco','Centro histórico hacia el sur-oriente',           '#1E5B46'),
