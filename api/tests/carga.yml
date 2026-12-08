@@ -1,0 +1,20 @@
+# Prueba de carga (criterio de aceptación: respuestas < 200 ms bajo usuarios concurrentes simulados).
+# Con la API y la base de datos encendidas:   npm run carga
+config:
+  target: "http://localhost:3000"
+  phases:
+    - { duration: 10, arrivalRate: 5,  name: "Calentamiento" }
+    - { duration: 30, arrivalRate: 40, name: "Carga sostenida (40 usuarios nuevos por segundo)" }
+  ensure:
+    thresholds:
+      - http.response_time.p95: 200
+      - http.response_time.max: 500
+    maxErrorRate: 0
+
+scenarios:
+  - name: "Pasajero consulta rutas y paradas cercanas"
+    flow:
+      - get: { url: "/api/rutas" }
+      - get: { url: "/api/rutas/{{ $randomNumber(1, 5) }}" }
+      - get: { url: "/api/itinerarios?ruta={{ $randomNumber(1, 5) }}" }
+      - get: { url: "/api/paradas/cercanas?lat=17.9893&lng=-92.9265&radio=1000" }

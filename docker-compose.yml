@@ -1,0 +1,14 @@
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: rutaviva
+      POSTGRES_PASSWORD: rutaviva
+      POSTGRES_DB: rutaviva
+    ports:
+      - "5433:5432"
+    volumes:
+      - rutaviva_pg:/var/lib/postgresql/data
+volumes:
+  rutaviva_pg:

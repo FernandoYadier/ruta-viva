@@ -1,0 +1,25 @@
+{
+  "expo": {
+    "name": "RutaViva",
+    "slug": "rutaviva",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "platforms": ["android"],
+    "android": {
+      "package": "mx.edu.uttab.rutaviva",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#6B5BF2"
+      }
+    },
+    "plugins": [
+      ["expo-splash-screen", { "backgroundColor": "#FAF9F7", "image": "./assets/splash-icon.png", "imageWidth": 200 }],
+      ["expo-location", { "locationWhenInUsePermission": "RutaViva usa tu ubicación para mostrarte las paradas más cercanas." }],
+      ["expo-build-properties", { "android": { "usesCleartextTraffic": true } }],
+      "expo-secure-store",
+      "expo-font"
+    ]
+  }
+}
